@@ -1,0 +1,34 @@
+/*
+ * 如意国风科技蓝主题
+ * 主色取自瓷器釉里红 + 数码蓝，辅以淡淡墨色与一抹古铜金作点缀。
+ * 所有颜色以 CSS 变量暴露，组件层只引用变量，便于将来换肤。
+ */
+:root {
+  /* 主色 */
+  --ry-primary: #0e4da4;          /* 国风科技蓝 */
+  --ry-primary-deep: #0a3a82;
+  --ry-primary-soft: #e8f0fb;
+  --ry-accent: #42a5f5;           /* 信息蓝 */
+  --ry-gold: #c9a063;             /* 古铜金，点缀色 */
+  --ry-gold-soft: #f4ead8;
+
+  /* 中性色 */
+  --ry-bg: #f5f7fb;
+  --ry-surface: #ffffff;
+  --ry-border: #e5e9f2;
+  --ry-text: #1f2937;
+  --ry-text-secondary: #5b6573;
+  --ry-text-muted: #94a3b8;
+
+  /* 状态 */
+  --ry-success: #16a34a;
+  --ry-warning: #d97706;
+  --ry-danger:  #dc2626;
+
+  /* 尺寸 */
+  --ry-header-h: 64px;
+  --ry-sidebar-w: 240px;
+  --ry-radius: 8px;
+  --ry-shadow-sm: 0 1px 2px rgba(15, 23, 42, .04), 0 1px 3px rgba(15, 23, 42, .06);
+  --ry-shadow-md: 0 4px 12px rgba(15, 23, 42, .08);
+}

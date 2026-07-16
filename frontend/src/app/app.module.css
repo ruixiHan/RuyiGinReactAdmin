@@ -1,8 +1,8 @@
-/* app/ —— 仅放整个 App 用得到的"页面层"选择器，不进组件库 */
+/* app/ —— page-level composition styles */
 .page {
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
-  animation: appPageIn 600ms var(--ry-ease) both;
+  animation: appPageIn 620ms var(--ry-ease) both;
 }
 @keyframes appPageIn {
   from { opacity: 0; transform: translateY(8px); }
@@ -10,38 +10,39 @@
 }
 
 .pageTitle {
-  font-size: 22px;
+  font-size: clamp(22px, 2.2vw, 28px);
   font-weight: 700;
   margin: 6px 0 4px;
   background: linear-gradient(120deg, var(--ry-primary-deep), var(--ry-primary-rich) 60%, var(--ry-accent));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  letter-spacing: .5px;
+  letter-spacing: -.4px;
+  line-height: 1.2;
 }
 .pageSub {
   color: var(--ry-text-secondary);
-  margin: 0 0 20px;
+  margin: 0 0 24px;
   font-size: 13px;
 }
 
 .kpiGrid {
   display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  margin-bottom: 22px;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-bottom: 28px;
 }
 
-.section { margin-bottom: 24px; }
+.section { margin-bottom: 30px; }
 .sectionTitle {
   font-size: 15px;
   font-weight: 600;
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   display: flex; align-items: center; gap: 10px;
 }
 .sectionTitle::before {
   content: "";
-  width: 4px; height: 16px;
+  width: 3px; height: 18px;
   background: linear-gradient(180deg, var(--ry-primary), var(--ry-accent));
   border-radius: 2px;
   box-shadow: 0 0 10px rgba(56, 189, 248, .6);
@@ -52,10 +53,13 @@
   grid-template-columns: 80px 1fr;
   gap: 18px;
   align-items: center;
-  padding: 22px 26px;
-  border-radius: var(--ry-radius);
-  background: linear-gradient(120deg, rgba(10, 36, 114, .06), rgba(14, 77, 164, .02) 60%, rgba(212, 175, 110, .08));
-  border: 1px solid rgba(14, 77, 164, .12);
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgba(255,255,255,.52), rgba(255,255,255,.26) 60%, rgba(212,175,110,.10));
+  border: 1px solid rgba(255, 255, 255, .70);
+  box-shadow: 0 14px 30px rgba(30, 64, 175, .08), inset 0 1px 0 rgba(255,255,255,.72);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
   position: relative;
   overflow: hidden;
 }
@@ -75,7 +79,7 @@
   font-family: "STKaiti", "KaiTi", serif;
   font-size: 30px;
   font-weight: 700;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25), 0 8px 20px rgba(10, 36, 114, .25);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .30), 0 8px 20px rgba(10, 36, 114, .22), 0 0 28px rgba(34, 211, 238, .12);
   position: relative;
 }
 .heroSeal::after {
@@ -85,6 +89,12 @@
   border: 1px solid rgba(212, 175, 110, .4);
   border-radius: 50%;
 }
-.hero h3 { margin: 0 0 4px; font-size: 16px; color: var(--ry-primary-deep); }
+.hero h3 { margin: 0 0 6px; font-size: 17px; color: var(--ry-primary-deep); letter-spacing: -.1px; }
 .hero p  { margin: 0; line-height: 1.7; color: var(--ry-text-secondary); font-size: 13px; }
 .hero code { background: rgba(14, 77, 164, .08); padding: 1px 6px; border-radius: 4px; font-size: 12px; color: var(--ry-primary-deep); }
+
+@media (max-width: 640px) {
+  .kpiGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hero { grid-template-columns: 1fr; padding: 20px; }
+  .heroSeal { width: 54px; height: 54px; font-size: 25px; }
+}

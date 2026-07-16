@@ -1,7 +1,54 @@
-# backend placeholder
-backend/.gitkeep
+# ────────── Node / 前端构建产物 ──────────
+**/node_modules/
+**/dist/
+**/.vite/
+**/.next/
+**/.nuxt/
+**/.output/
+**/.svelte-kit/
+**/.cache/
+**/coverage/
+*.tsbuildinfo
 
-# frontend
-frontend/node_modules/
-frontend/dist/
+# ────────── 日志 ──────────
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ────────── 环境变量 ──────────
+.env
+.env.*
+!.env.example
+
+# ────────── IDE / 编辑器 ──────────
+.idea/
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.example.json
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+ehthumbs_view.db
+
+# ────────── Go（后端占位） ──────────
+**/*.exe
+**/*.exe~
+**/*.dll
+**/*.so
+**/*.dylib
+**/vendor/
+
+# ────────── 测试 / 临时文件 ──────────
+*.tmp
+*.bak
+*.orig
+*.rej
+.tmp/
+
+# ────────── 业务约定：保留 backend/ 目录 ──────────
+!backend/.gitkeep

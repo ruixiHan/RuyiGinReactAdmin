@@ -1,3 +1,334 @@
-/* Dashboard 页面层样式 —— 留空：所有结构样式已下放到 app/app.css
- * 保留此文件是为了后续 dashboard 有更强的个性化样式时不用新建文件
+/* Dashboard 专属样式 —— 仅本页有，与组件库解耦
+ * Token 来源：styles/ryui.css（Tier 1/2/3）
+ * 注意：本文件不重定义品牌色，全部 var(--*)
  */
+
+/* ========== HERO 满宽 ========== */
+.heroBlock {
+  position: relative;
+  display: grid;
+  grid-template-columns: 88px 1fr auto;
+  gap: 22px;
+  align-items: center;
+  padding: 28px 32px;
+  border-radius: var(--radius-2xl);
+  background:
+    linear-gradient(120deg, rgba(255,255,255,.86), rgba(255,255,255,.46) 60%, rgba(212,175,110,.18));
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: var(--shadow-lg), inset 0 1px rgba(255,255,255,.95);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  overflow: hidden;
+  isolation: isolate;
+  margin-bottom: 22px;
+  animation: dbHeroIn 700ms var(--ease-out) both;
+}
+.heroBlock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(420px 220px at 100% 0%, rgba(56,189,248,.20), transparent 60%),
+    radial-gradient(360px 200px at 0% 100%, rgba(212,175,110,.18), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+.heroBlock::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-indigo-500), var(--color-cyan-400), transparent);
+  opacity: .6;
+}
+@keyframes dbHeroIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.heroMark {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--color-gold-500);
+  background: linear-gradient(135deg, var(--color-indigo-900), var(--color-indigo-600));
+  box-shadow:
+    inset 0 2px rgba(255,255,255,.25),
+    0 12px 28px rgba(15,47,112,.30),
+    0 0 28px rgba(34,211,238,.20);
+  position: relative;
+}
+.heroMark::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 1px solid rgba(212,175,110,.40);
+  pointer-events: none;
+}
+
+.heroCenter h1 {
+  margin: 0 0 4px;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 700;
+  letter-spacing: -.2px;
+  background: linear-gradient(120deg, var(--color-indigo-700), var(--color-cyan-500) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.heroCenter p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.heroMeta {
+  display: grid;
+  grid-template-columns: auto 1px auto 1px auto;
+  gap: 14px;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.heroMeta b {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.heroMeta hr {
+  border: 0;
+  width: 1px;
+  height: 24px;
+  background: var(--border-subtle);
+}
+
+/* ========== KPI 4 张 ========== */
+.kpiGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-bottom: 24px;
+}
+
+/* 给每张 KPI 套一层 —— 包含 sparkline + tagDelta */
+.kpiInner {
+  position: relative;
+  padding: 18px 18px 16px;
+  display: grid;
+  gap: 12px;
+}
+.kpiSpark {
+  height: 38px;
+  margin-top: 4px;
+}
+.kpiSpark svg { width: 100%; height: 100%; display: block; }
+.kpiDelta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.kpiDeltaUp   { color: var(--status-success-fg); }
+.kpiDeltaDown { color: var(--status-danger-fg); }
+
+/* ========== 趋势双轴占位（CSS-only） ========== */
+.trendRow {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+@media (max-width: 1100px) {
+  .trendRow { grid-template-columns: 1fr; }
+}
+
+.trendChart {
+  position: relative;
+  height: 320px;
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.58));
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: var(--shadow-md), inset 0 1px rgba(255,255,255,.94);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  padding: 20px 22px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  overflow: hidden;
+}
+.trendChartHead {
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+.trendChartTitle {
+  font-size: 14px; font-weight: 600; color: var(--text-primary);
+}
+.trendChartLegend {
+  display: flex; gap: 12px; font-size: 12px; color: var(--text-muted);
+}
+.trendLegendDot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle;
+}
+.trendChartSvg { width: 100%; height: 100%; display: block; }
+
+.trendSide {
+  display: grid;
+  gap: 18px;
+}
+.trendStat {
+  position: relative;
+  padding: 18px 20px;
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.58));
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: var(--shadow-md), inset 0 1px rgba(255,255,255,.94);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  display: grid; gap: 10px;
+}
+.trendStatLabel {
+  font-size: 12px; color: var(--text-muted); letter-spacing: .5px; text-transform: uppercase;
+}
+.trendStatValue {
+  font-size: 28px; font-weight: 800; color: var(--text-primary);
+  font-feature-settings: "tnum";
+  background: linear-gradient(180deg, var(--color-indigo-600), var(--color-cyan-500));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.trendStatBars {
+  height: 36px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  align-items: end;
+}
+.trendStatBar {
+  background: linear-gradient(180deg, var(--color-indigo-500), var(--color-cyan-400));
+  border-radius: 2px;
+  opacity: .8;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.trendStatBar:hover { transform: scaleY(1.1); }
+
+/* ========== 表格包裹 ========== */
+.tableWrap {
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.58));
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: var(--shadow-md), inset 0 1px rgba(255,255,255,.94);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+/* ========== 活动流 ========== */
+.streamHead {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+}
+.streamLive {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--text-muted);
+}
+.streamPulse {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--status-success-fg);
+  box-shadow: 0 0 12px var(--status-success-fg);
+  animation: dbPulse 1.6s ease-in-out infinite;
+}
+@keyframes dbPulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50%     { transform: scale(1.4); opacity: .5; }
+}
+
+.stream {
+  display: grid;
+  gap: 10px;
+}
+.streamItem {
+  display: grid;
+  grid-template-columns: 12px 110px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, rgba(255,255,255,.86), rgba(255,255,255,.54));
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: var(--shadow-xs);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+  animation: dbStreamIn 500ms var(--ease-out) both;
+}
+.streamItem:nth-child(1) { animation-delay: 60ms; }
+.streamItem:nth-child(2) { animation-delay: 120ms; }
+.streamItem:nth-child(3) { animation-delay: 180ms; }
+.streamItem:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
+@keyframes dbStreamIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.streamDot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.streamDotOk    { background: var(--status-success-fg); box-shadow: 0 0 8px var(--status-success-fg); }
+.streamDotWarn  { background: var(--status-warning-fg); box-shadow: 0 0 8px var(--status-warning-fg); }
+.streamDotErr   { background: var(--status-danger-fg);  box-shadow: 0 0 8px var(--status-danger-fg); }
+.streamWho {
+  display: flex; flex-direction: column; gap: 2px;
+}
+.streamWho b { color: var(--text-primary); font-size: 13px; font-weight: 600; }
+.streamWho span { color: var(--text-muted); font-size: 11px; }
+.streamWhat {
+  font-size: 13px; color: var(--text-secondary);
+}
+.streamWhat b { color: var(--text-primary); font-weight: 600; }
+.streamWhen {
+  font-size: 12px; color: var(--text-muted);
+  font-feature-settings: "tnum";
+}
+
+/* ========== 通用页 ========== */
+.page { max-width: 1380px; margin: 0 auto; }
+.pageTitle {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700; margin: 6px 0 4px;
+  letter-spacing: -.4px;
+  background: linear-gradient(120deg, var(--color-indigo-700), var(--color-cyan-500));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pageSub {
+  color: var(--text-secondary); margin: 0 0 20px; font-size: 13px;
+}
+.section { margin-bottom: 24px; }
+.sectionTitle {
+  font-size: 14px; font-weight: 600; margin: 0 0 12px;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--text-primary);
+  letter-spacing: .2px;
+}
+.sectionTitle::before {
+  content: ""; width: 3px; height: 16px;
+  background: linear-gradient(180deg, var(--color-indigo-600), var(--color-cyan-400));
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(34,211,238,.5);
+}
+
+@media (max-width: 720px) {
+  .heroBlock { grid-template-columns: 64px 1fr; padding: 20px; }
+  .heroMark { width: 64px; height: 64px; font-size: 28px; border-radius: 16px; }
+  .heroMeta { display: none; }
+  .streamItem { grid-template-columns: 10px 1fr auto; }
+  .streamWho { display: none; }
+}

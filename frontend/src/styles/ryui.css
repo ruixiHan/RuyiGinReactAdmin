@@ -1,48 +1,310 @@
-/* 如意国风科技蓝 v2 —— Design Tokens
- * 组件库内所有视觉一律引用 var(--ry-*)，不要硬编码色值。
- * 本文件不进 CSS Modules；组件级样式用 *.module.css。
+/* 如意 Design Tokens v3 ─ Awwwards / Vercel / Arc 调性
+ * ──────────────────────────────────────────────────────────────
+ * 架构（仅 CSS 变量，不引任何依赖）：
+ *   Tier 1  Primitive   原子色板（indigo / cyan / gold / neutral / status）
+ *                     ↑ 组件绝不直接引用这一层
+ *   Tier 2  Semantic    语义令牌（bg / text / border / action / status / focus）
+ *                     ↑ 组件 CSS Module 唯一允许引用的层
+ *   Tier 3  Component   组件令牌（在 *.module.css 中二次封装：--btn-*-bg 等）
+ *
+ * 主题切换预留：[data-theme="dark"] 只需重写 Tier 2 的语义令牌即可。
+ * 暗色主题未在此文件实现——按需在 :root[data-theme="dark"] 或 .theme-dark 下覆写。
  */
+
+/* ============================================================
+ * Tier 1 · Primitive Palette
+ * 原子色板。10 级阶梯，参考 Tailwind / Radix 的可访问对比。
+ * ============================================================ */
+
+/* Indigo —— 主品牌色（Vercel / Linear / Stripe 同源） */
 :root {
-  /* 主色 */
-  --ry-primary:       #0e4da4;
-  --ry-primary-deep:  #0a2472;
-  --ry-primary-rich:  #1d4ed8;
-  --ry-primary-soft:  rgba(14, 77, 164, .08);
-  --ry-primary-tint:  rgba(14, 77, 164, .14);
+  --color-indigo-50:  #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-300: #a5b4fc;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;   /* hover/highlight */
+  --color-indigo-600: #4f46e5;   /* primary base */
+  --color-indigo-700: #4338ca;   /* primary-deep（按下态） */
+  --color-indigo-800: #3730a3;
+  --color-indigo-900: #312e81;
+  --color-indigo-950: #1e1b4b;
 
-  /* 辅色 */
-  --ry-accent:        #38bdf8;
-  --ry-gold:          #d4af6e;
-  --ry-gold-soft:     rgba(212, 175, 110, .18);
+  /* Cyan —— 高光辅色，仅用于链接高亮 / 数据可视化点缀 */
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
 
-  /* 中性 */
-  --ry-bg:            #f4f6fb;
-  --ry-bg-glass:      rgba(255, 255, 255, .55);
-  --ry-bg-glass-2:    rgba(255, 255, 255, .75);
-  --ry-surface:       #ffffff;
-  --ry-border:        rgba(10, 36, 114, .08);
-  --ry-border-glass:  rgba(255, 255, 255, .55);
-  --ry-text:          #0f172a;
-  --ry-text-secondary:#475569;
-  --ry-text-muted:    #94a3b8;
+  /* Gold —— 克制古铜金（国风元素保留，去黄显贵） */
+  --color-gold-300: #d9c19a;
+  --color-gold-400: #c9a876;
+  --color-gold-500: #b8935a;   /* gold base */
+  --color-gold-600: #a17a4f;
+  --color-gold-700: #82603d;
 
-  /* 状态 */
-  --ry-success:       #16a34a;
-  --ry-warning:       #d97706;
-  --ry-danger:        #dc2626;
+  /* Neutral —— Slate 系暖灰，作为背景 / 文本 / 描边主轴 */
+  --color-neutral-0:   #ffffff;
+  --color-neutral-50:  #fafafa;
+  --color-neutral-100: #f4f4f5;
+  --color-neutral-200: #e4e4e7;
+  --color-neutral-300: #d4d4d8;
+  --color-neutral-400: #a1a1aa;
+  --color-neutral-500: #71717a;
+  --color-neutral-600: #52525b;
+  --color-neutral-700: #3f3f46;
+  --color-neutral-800: #27272a;
+  --color-neutral-900: #18181b;
+  --color-neutral-950: #09090b;
 
-  /* 尺寸 */
+  /* Status —— 状态色（统一 -500 为底，-600 用于按下态） */
+  --color-success-400: #34d399;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-danger-400:  #f87171;
+  --color-danger-500:  #ef4444;
+  --color-danger-600:  #dc2626;
+  --color-info-400:    #60a5fa;
+  --color-info-500:    #3b82f6;
+  --color-info-600:    #2563eb;
+
+  /* 纯黑/纯白 / 透明叠加层 */
+  --color-ink:        #0f172a;   /* 真正的近黑蓝，比 neutral-900 更冷 */
+  --color-ink-soft:   rgba(15, 23, 42, .04);
+  --color-ink-medium: rgba(15, 23, 42, .08);
+  --color-ink-strong: rgba(15, 23, 42, .16);
+  --color-overlay:    rgba(15, 23, 42, .5);
+  --color-glass:      rgba(255, 255, 255, .65);
+  --color-glass-2:    rgba(255, 255, 255, .82);
+
+  /* v2 compatibility aliases: legacy Ry components can share the semantic tokens */
+  --ry-bg:            #eef3fb;
+  --ry-bg-glass:      rgba(255, 255, 255, .62);
+  --ry-bg-glass-2:    rgba(255, 255, 255, .78);
+  --ry-text:          var(--color-ink);
+  --ry-text-secondary: #475569;
+  --ry-text-muted:    #64748b;
+  --ry-border:        rgba(148, 163, 184, .22);
+  --ry-border-glass:  rgba(255, 255, 255, .62);
+  --ry-primary:       var(--color-indigo-600);
+  --ry-primary-rich:  #164eab;
+  --ry-primary-deep:  #0f2f70;
+  --ry-primary-soft:  rgba(79, 70, 229, .10);
+  --ry-accent:        var(--color-cyan-400);
+  --ry-gold:          var(--color-gold-500);
+  --ry-success:       var(--color-success-600);
+  --ry-warning:       var(--color-warning-600);
+  --ry-danger:        var(--color-danger-600);
+  --ry-radius:        var(--radius-lg);
+  --ry-radius-sm:     var(--radius-md);
+  --ry-shadow-sm:     var(--shadow-sm);
+  --ry-shadow-md:     var(--shadow-lg);
+  --ry-shadow-glow:   0 18px 42px rgba(30, 64, 175, .18), 0 0 28px rgba(34, 211, 238, .12);
+}
+
+
+/* ============================================================
+ * Tier 2 · Semantic Tokens
+ * 组件 CSS Module 唯一允许引用的层。
+ * 命名规则：<角色>-<用途>[-<状态>]   例：bg-surface / text-muted / border-subtle
+ * ============================================================ */
+:root {
+  /* ── 背景层级（5 档，Vercel "近白"风） ── */
+  --bg-canvas:    #eef3fb;                   /* 极光背景的基准色 */
+  --bg-subtle:    var(--color-neutral-100);  /* 区段底色 #f4f4f5 */
+  --bg-surface:   rgba(255, 255, 255, .78);  /* 玻璃卡片 / 弹层 */
+  --bg-surface-2: rgba(255, 255, 255, .56);  /* 嵌套卡片 / hover */
+  --bg-inverse:   var(--color-ink);          /* 反色底，如 Toast 成功 */
+
+  /* ── 文本层级（4 档，遵循 WCAG AA） ── */
+  --text-primary:   var(--color-neutral-900);  /* 主标题 / 正文 */
+  --text-secondary: var(--color-neutral-600);  /* 次级描述 */
+  --text-muted:     var(--color-neutral-500);  /* 占位 / 辅助 */
+  --text-inverse:   var(--color-neutral-0);    /* 反色文字 */
+  --text-link:      var(--color-indigo-600);   /* 链接 */
+
+  /* ── 描边 / 分隔 ── */
+  --border-subtle: rgba(148, 163, 184, .22);          /* 默认描边 */
+  --border-strong: rgba(100, 116, 139, .30);          /* 加深描边 */
+  --border-focus:  var(--color-indigo-500);           /* 聚焦描边 */
+  --divider:       var(--color-neutral-200);
+
+  /* ── 主操作（Action / Brand） ── */
+  --action-primary-bg:        var(--color-indigo-600);
+  --action-primary-bg-hover:  var(--color-indigo-500);
+  --action-primary-bg-active: var(--color-indigo-700);
+  --action-primary-fg:        var(--color-neutral-0);
+
+  --action-secondary-bg:        var(--color-neutral-0);
+  --action-secondary-bg-hover:  var(--color-neutral-100);
+  --action-secondary-bg-active: var(--color-neutral-200);
+  --action-secondary-fg:        var(--text-primary);
+  --action-secondary-border:    var(--border-strong);
+
+  --action-ghost-bg-hover:  var(--color-neutral-100);
+  --action-ghost-fg:        var(--text-primary);
+
+  --accent-highlight: var(--color-cyan-500);   /* 数据可视化 / 关键指标 */
+  --accent-gold:      var(--color-gold-500);   /* 国风金，按需启用 */
+
+  /* ── 状态色（语义化） ── */
+  --status-success-fg: var(--color-success-600);
+  --status-success-bg: color-mix(in srgb, var(--color-success-500) 12%, transparent);
+  --status-warning-fg: var(--color-warning-600);
+  --status-warning-bg: color-mix(in srgb, var(--color-warning-500) 14%, transparent);
+  --status-danger-fg:  var(--color-danger-600);
+  --status-danger-bg:  color-mix(in srgb, var(--color-danger-500)  12%, transparent);
+  --status-info-fg:    var(--color-info-600);
+  --status-info-bg:    color-mix(in srgb, var(--color-info-500)    12%, transparent);
+
+  /* ── 阴影（Vercel 风：细、漫、中性黑） ── */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, .04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, .06), 0 1px 2px rgba(15, 23, 42, .04);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, .06), 0 2px 4px -2px rgba(15, 23, 42, .04);
+  --shadow-lg: 0 12px 24px -6px rgba(15, 23, 42, .08), 0 4px 8px -4px rgba(15, 23, 42, .04);
+  --shadow-xl: 0 24px 48px -12px rgba(15, 23, 42, .12);
+  --ring-focus: 0 0 0 3px color-mix(in srgb, var(--color-indigo-500) 28%, transparent);
+}
+
+
+/* ============================================================
+ * Geometry · Motion · Typography · Z-index
+ * 几何 / 节奏 / 字体 / 层级 —— 与色彩解耦，可独立演进
+ * ============================================================ */
+:root {
+  /* ── 圆角（多档语义） ── */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;   /* 默认控件 */
+  --radius-lg:  12px;   /* 卡片 */
+  --radius-xl:  16px;   /* 大容器 */
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ── 间距（4 倍数） ── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10:40px;
+  --space-12:48px;
+  --space-16:64px;
+
+  /* ── 尺寸常量（保持兼容） ── */
   --ry-header-h:  64px;
   --ry-sidebar-w: 240px;
-  --ry-radius:    14px;
-  --ry-radius-sm: 10px;
+  --ry-sidebar-w-collapsed: 64px;
 
-  /* 阴影 */
-  --ry-shadow-sm:  0 1px 2px rgba(10, 36, 114, .05), 0 2px 6px rgba(10, 36, 114, .04);
-  --ry-shadow-md:  0 8px 24px -8px rgba(10, 36, 114, .18), 0 2px 6px rgba(10, 36, 114, .06);
-  --ry-shadow-glow:0 0 0 1px rgba(14, 77, 164, .14), 0 12px 32px -10px rgba(14, 77, 164, .35);
+  /* ── 动效节奏（Vercel/Linear 三档） ── */
+  --dur-fast:  120ms;
+  --dur-base:  200ms;
+  --dur-slow:  320ms;
 
-  /* 动效 */
-  --ry-ease: cubic-bezier(.22, 1, .36, 1);
-  --ry-dur:  480ms;
+  --ease-out:     cubic-bezier(.16, 1, .3, 1);     /* 主用 */
+  --ease-in-out:  cubic-bezier(.4, 0, .2, 1);
+  --ease-spring:  cubic-bezier(.34, 1.56, .64, 1); /* 微妙回弹 */
+  --ry-ease:      var(--ease-out);                 /* 向后兼容 */
+  --ry-dur:       var(--dur-base);                 /* 向后兼容 */
+
+  /* ── 字体（系统栈，零加载） ── */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+               "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
+  --font-display: var(--font-sans);
+
+  --text-xs:   12px;
+  --text-sm:   13px;
+  --text-base: 14px;
+  --text-lg:   16px;
+  --text-xl:   18px;
+  --text-2xl:  22px;
+  --text-3xl:  28px;
+  --leading-tight:  1.25;
+  --leading-normal: 1.5;
+  --leading-loose:  1.75;
+
+  /* ── Z-index 层级 ── */
+  --z-base:     0;
+  --z-sticky:  100;
+  --z-dropdown:200;
+  --z-overlay: 900;
+  --z-modal:  1000;
+  --z-popover:1100;
+  --z-toast:  1200;
+  --z-tooltip:1300;
+}
+
+
+/* ============================================================
+ * Tier 3 · Component Token 示例（强烈推荐在 *.module.css 内二次封装）
+ * 下面仅给两个示范，组件按需扩写。命名建议：--<component>-<slot>-<state>
+ * ============================================================ */
+:root {
+  /* ── Button ── */
+  --btn-primary-bg:        var(--action-primary-bg);
+  --btn-primary-bg-hover:  var(--action-primary-bg-hover);
+  --btn-primary-bg-active: var(--action-primary-bg-active);
+  --btn-primary-fg:        var(--action-primary-fg);
+  --btn-primary-shadow:    var(--shadow-xs);
+
+  --btn-secondary-bg:        var(--action-secondary-bg);
+  --btn-secondary-bg-hover:  var(--action-secondary-bg-hover);
+  --btn-secondary-bg-active: var(--action-secondary-bg-active);
+  --btn-secondary-fg:        var(--action-secondary-fg);
+  --btn-secondary-border:    var(--action-secondary-border);
+
+  --btn-radius: var(--radius-md);
+
+  /* ── Card ── */
+  --card-bg:      var(--bg-surface);
+  --card-border:  var(--border-subtle);
+  --card-radius:  var(--radius-lg);
+  --card-shadow:  var(--shadow-sm);
+  --card-shadow-hover: var(--shadow-md);
+}
+
+
+/* ============================================================
+ * 暗色主题预留（按需启用）
+ * 启用方式：<html data-theme="dark"> 或 <html class="theme-dark">
+ * ============================================================ */
+:root[data-theme="dark"] {
+  --bg-canvas:    #0a0a0b;
+  --bg-subtle:    #111113;
+  --bg-surface:   #18181b;
+  --bg-surface-2: #1f1f23;
+  --bg-inverse:   var(--color-neutral-0);
+
+  --text-primary:   var(--color-neutral-50);
+  --text-secondary: var(--color-neutral-300);
+  --text-muted:     var(--color-neutral-500);
+  --text-inverse:   var(--color-neutral-900);
+
+  --border-subtle: rgba(255, 255, 255, .08);
+  --border-strong: rgba(255, 255, 255, .14);
+  --divider:       rgba(255, 255, 255, .08);
+
+  --action-secondary-bg:        var(--color-neutral-800);
+  --action-secondary-bg-hover:  var(--color-neutral-700);
+  --action-secondary-bg-active: var(--color-neutral-900);
+  --action-secondary-fg:        var(--text-primary);
+  --action-secondary-border:    var(--border-strong);
+
+  --action-ghost-bg-hover: var(--color-neutral-800);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .4);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 12px 24px -6px rgba(0, 0, 0, .55);
+  --shadow-xl: 0 24px 48px -12px rgba(0, 0, 0, .65);
+
+  --color-ink-soft:   rgba(255, 255, 255, .04);
+  --color-ink-medium: rgba(255, 255, 255, .08);
+  --color-ink-strong: rgba(255, 255, 255, .14);
+  --color-overlay:    rgba(0, 0, 0, .7);
 }

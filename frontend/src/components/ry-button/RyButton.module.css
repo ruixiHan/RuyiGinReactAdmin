@@ -1,20 +1,21 @@
-/* RyButton —— 用 var(--ry-*) token，无硬编码颜色 */
-
+/* RyButton —— token-driven, tactile SaaS actions */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border-radius: var(--ry-radius-sm);
+  border-radius: 9px;
   font-weight: 600;
   cursor: pointer;
   transition: transform var(--ry-dur) var(--ry-ease),
               box-shadow var(--ry-dur) var(--ry-ease),
-              background var(--ry-dur) var(--ry-ease);
+              background var(--ry-dur) var(--ry-ease),
+              border-color var(--ry-dur) var(--ry-ease);
   border: 1px solid transparent;
   user-select: none;
 }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn:active:not(:disabled) { transform: translateY(1px) scale(.985); }
 
 .btn_sm { height: 28px; padding: 0 12px; font-size: 12px; }
 .btn_md { height: 34px; padding: 0 16px; font-size: 13px; }
@@ -25,30 +26,29 @@
 .btn_primary {
   background: linear-gradient(135deg, var(--ry-primary), var(--ry-primary-rich));
   color: #fff;
-  box-shadow: 0 4px 12px rgba(14, 77, 164, .30), inset 0 1px 0 rgba(255,255,255,.18);
+  box-shadow: 0 5px 14px rgba(30, 64, 175, .26), inset 0 1px 0 rgba(255,255,255,.22);
 }
 .btn_primary:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(14, 77, 164, .35), inset 0 1px 0 rgba(255,255,255,.2);
+  box-shadow: 0 9px 22px rgba(30, 64, 175, .34), inset 0 1px 0 rgba(255,255,255,.24);
 }
 
 .btn_ghost {
   background: var(--ry-bg-glass);
-  border-color: rgba(14, 77, 164, .25);
+  border-color: rgba(79, 70, 229, .24);
   color: var(--ry-primary-deep);
   backdrop-filter: blur(8px);
 }
 .btn_ghost:hover:not(:disabled) {
-  background: var(--ry-primary-soft);
+  background: linear-gradient(135deg, rgba(79,70,229,.10), rgba(34,211,238,.08));
+  border-color: rgba(34, 145, 196, .35);
 }
 
 .btn_text {
   background: transparent;
   color: var(--ry-primary-deep);
 }
-.btn_text:hover:not(:disabled) {
-  background: var(--ry-primary-soft);
-}
+.btn_text:hover:not(:disabled) { background: rgba(79, 70, 229, .08); }
 
 .btn_danger {
   background: linear-gradient(135deg, #ef4444, #b91c1c);

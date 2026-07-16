@@ -2,15 +2,16 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; padding: 0; }
 body {
-  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-sans);
   color: var(--ry-text);
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
-  background: var(--ry-bg);
+  background: var(--bg-canvas);
   overflow: hidden;
   position: relative;
 }
-button { font: inherit; cursor: pointer; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 
 /* 极光背景层 1：conic + radial */
@@ -20,12 +21,12 @@ body::before {
   inset: -10%;
   z-index: -2;
   background:
-    radial-gradient(900px 600px at 12% 8%,  rgba(56, 189, 248, .35), transparent 60%),
-    radial-gradient(700px 500px at 92% 18%, rgba(14, 77, 164,  .28), transparent 60%),
-    radial-gradient(900px 700px at 80% 95%, rgba(212, 175, 110, .22), transparent 60%),
-    radial-gradient(600px 600px at 30% 90%, rgba(29, 78, 216,  .25), transparent 60%),
-    conic-gradient(from 220deg at 50% 50%, #eaf1fb, #f4f6fb, #eef3fb, #f7f9fc, #eaf1fb);
-  filter: saturate(115%);
+    radial-gradient(780px 560px at 8% 4%, rgba(56, 189, 248, .28), transparent 62%),
+    radial-gradient(680px 540px at 96% 12%, rgba(79, 70, 229, .19), transparent 64%),
+    radial-gradient(900px 650px at 82% 100%, rgba(201, 168, 118, .15), transparent 62%),
+    radial-gradient(650px 560px at 24% 92%, rgba(29, 78, 216, .16), transparent 66%),
+    linear-gradient(135deg, #eef5ff 0%, #f7f9fd 46%, #edf4fb 100%);
+  filter: saturate(120%);
   animation: ry-aurora 24s linear infinite;
 }
 @keyframes ry-aurora {
@@ -42,11 +43,11 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(10, 36, 114, .05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(10, 36, 114, .05) 1px, transparent 1px),
-    radial-gradient(ellipse at center, transparent 55%, rgba(10, 36, 114, .08) 100%);
-  background-size: 32px 32px, 32px 32px, 100% 100%;
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.3) 70%, rgba(0,0,0,0));
+    linear-gradient(rgba(30, 64, 175, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 64, 175, .045) 1px, transparent 1px),
+    radial-gradient(ellipse at center, transparent 52%, rgba(15, 47, 112, .12) 100%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.92), rgba(0,0,0,.38) 72%, rgba(0,0,0,0));
 }
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
@@ -56,6 +57,8 @@ body::after {
 /* 全局滚动条 */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(14, 77, 164, .25);
+  background: linear-gradient(180deg, rgba(79, 70, 229, .36), rgba(8, 145, 178, .30));
   border-radius: 8px;
 }
+::-webkit-scrollbar-thumb:hover { background: rgba(30, 64, 175, .52); }
+:focus-visible { outline: 0; box-shadow: var(--ring-focus); }

@@ -1,0 +1,90 @@
+/* app/ —— 仅放整个 App 用得到的"页面层"选择器，不进组件库 */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  animation: appPageIn 600ms var(--ry-ease) both;
+}
+@keyframes appPageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.pageTitle {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 6px 0 4px;
+  background: linear-gradient(120deg, var(--ry-primary-deep), var(--ry-primary-rich) 60%, var(--ry-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: .5px;
+}
+.pageSub {
+  color: var(--ry-text-secondary);
+  margin: 0 0 20px;
+  font-size: 13px;
+}
+
+.kpiGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-bottom: 22px;
+}
+
+.section { margin-bottom: 24px; }
+.sectionTitle {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sectionTitle::before {
+  content: "";
+  width: 4px; height: 16px;
+  background: linear-gradient(180deg, var(--ry-primary), var(--ry-accent));
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(56, 189, 248, .6);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 22px 26px;
+  border-radius: var(--ry-radius);
+  background: linear-gradient(120deg, rgba(10, 36, 114, .06), rgba(14, 77, 164, .02) 60%, rgba(212, 175, 110, .08));
+  border: 1px solid rgba(14, 77, 164, .12);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(400px 200px at 100% 0%, rgba(56, 189, 248, .18), transparent 60%);
+  pointer-events: none;
+}
+.heroSeal {
+  width: 64px; height: 64px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ry-primary-deep), var(--ry-primary-rich));
+  color: var(--ry-gold);
+  font-family: "STKaiti", "KaiTi", serif;
+  font-size: 30px;
+  font-weight: 700;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25), 0 8px 20px rgba(10, 36, 114, .25);
+  position: relative;
+}
+.heroSeal::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(212, 175, 110, .4);
+  border-radius: 50%;
+}
+.hero h3 { margin: 0 0 4px; font-size: 16px; color: var(--ry-primary-deep); }
+.hero p  { margin: 0; line-height: 1.7; color: var(--ry-text-secondary); font-size: 13px; }
+.hero code { background: rgba(14, 77, 164, .08); padding: 1px 6px; border-radius: 4px; font-size: 12px; color: var(--ry-primary-deep); }

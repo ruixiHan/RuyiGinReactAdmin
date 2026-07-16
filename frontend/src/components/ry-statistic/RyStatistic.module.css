@@ -1,0 +1,29 @@
+.title {
+  font-size: 13px;
+  color: var(--ry-text-secondary);
+  margin: 0 0 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ry-primary), var(--ry-accent));
+  box-shadow: 0 0 8px rgba(56, 189, 248, .8);
+}
+.value {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--ry-text);
+  font-feature-settings: "tnum";
+  letter-spacing: .5px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+  margin: 0;
+}
+.delta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ry-text-muted);
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.delta_up   { color: var(--ry-success); }
+.delta_down { color: var(--ry-danger); }

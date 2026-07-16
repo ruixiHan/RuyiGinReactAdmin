@@ -1,18 +1,18 @@
-/*
- * 如意国风科技蓝 主题 v2
- * 现代感组合：极光渐变 + 玻璃拟态 + 1px渐变描边 + 微高光
- * 仍以 CSS 变量暴露，组件层只引用变量
+/* 如意国风科技蓝 v2 —— Design Tokens
+ * 组件库内所有视觉一律引用 var(--ry-*)，不要硬编码色值。
+ * 本文件不进 CSS Modules；组件级样式用 *.module.css。
  */
 :root {
-  /* 主色 —— 调整：更深的空蓝为底，更亮的信息蓝为辅 */
+  /* 主色 */
   --ry-primary:       #0e4da4;
   --ry-primary-deep:  #0a2472;
   --ry-primary-rich:  #1d4ed8;
   --ry-primary-soft:  rgba(14, 77, 164, .08);
   --ry-primary-tint:  rgba(14, 77, 164, .14);
 
-  --ry-accent:        #38bdf8;   /* 天空蓝/电光蓝 */
-  --ry-gold:          #d4af6e;   /* 古铜金 —— 比 v1 提亮、接近真金 */
+  /* 辅色 */
+  --ry-accent:        #38bdf8;
+  --ry-gold:          #d4af6e;
   --ry-gold-soft:     rgba(212, 175, 110, .18);
 
   /* 中性 */
@@ -37,10 +37,10 @@
   --ry-radius:    14px;
   --ry-radius-sm: 10px;
 
-  /* 阴影 —— 改成有光泽的多层阴影 */
-  --ry-shadow-sm: 0 1px 2px rgba(10, 36, 114, .05), 0 2px 6px rgba(10, 36, 114, .04);
-  --ry-shadow-md: 0 8px 24px -8px rgba(10, 36, 114, .18), 0 2px 6px rgba(10, 36, 114, .06);
-  --ry-shadow-glow: 0 0 0 1px rgba(14, 77, 164, .14), 0 12px 32px -10px rgba(14, 77, 164, .35);
+  /* 阴影 */
+  --ry-shadow-sm:  0 1px 2px rgba(10, 36, 114, .05), 0 2px 6px rgba(10, 36, 114, .04);
+  --ry-shadow-md:  0 8px 24px -8px rgba(10, 36, 114, .18), 0 2px 6px rgba(10, 36, 114, .06);
+  --ry-shadow-glow:0 0 0 1px rgba(14, 77, 164, .14), 0 12px 32px -10px rgba(14, 77, 164, .35);
 
   /* 动效 */
   --ry-ease: cubic-bezier(.22, 1, .36, 1);

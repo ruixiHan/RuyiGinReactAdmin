@@ -1,8 +1,10 @@
 import React from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import AdminLayout from './layout/AdminLayout'
-import Dashboard from './pages/Dashboard'
-import Placeholder from './pages/Placeholder'
+import AdminLayout from '../layouts/AdminLayout'
+import Dashboard from '../views/dashboard'
+import Placeholder from '../views/placeholders'
+
+import './app.module.css'
 
 export default function App() {
   return (

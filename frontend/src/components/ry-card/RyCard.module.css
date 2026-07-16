@@ -1,0 +1,40 @@
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.78));
+  border: 1px solid var(--ry-border-glass);
+  border-radius: var(--ry-radius);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: var(--ry-shadow-md);
+  padding: 18px 20px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  animation: cardIn 600ms var(--ry-ease) both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(14, 77, 164, .35), rgba(56, 189, 248, 0) 40%, rgba(212, 175, 110, .35));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+.cardInter { transition: transform var(--ry-dur) var(--ry-ease), box-shadow var(--ry-dur) var(--ry-ease); }
+.cardInter:hover {
+  transform: translateY(-4px) perspective(900px) rotateX(2deg);
+  box-shadow: var(--ry-shadow-glow);
+}
+
+.cardGlow::before { opacity: .9; }

@@ -28,25 +28,30 @@ export default function Dashboard() {
       <section className="ry-grid">
         {kpi.map((c) => (
           <div className="ry-card" key={c.title}>
-            <div className="ry-card__title">{c.title}</div>
+            <div className="ry-card__title">
+              <span className="ry-card__title-dot" />
+              {c.title}
+            </div>
             <div className="ry-card__value">{c.value}</div>
-            <div className={'ry-card__delta ry-card__delta--' + c.trend}>{c.delta}</div>
+            <div className={'ry-card__delta ry-card__delta--' + c.trend}>
+              {c.trend === 'up' ? '▲' : '▼'} {c.delta}
+            </div>
           </div>
         ))}
       </section>
 
       <section className="ry-section">
         <h2 className="ry-section__title">最近活动</h2>
-        <div className="ry-card" style={{ padding: 0 }}>
+        <div className="ry-table-wrap">
           <table className="ry-table">
             <thead>
               <tr>
-                <th style={{ width: 80 }}>编号</th>
+                <th style={{ width: 90 }}>编号</th>
                 <th>操作人</th>
                 <th>动作</th>
                 <th>对象</th>
                 <th>时间</th>
-                <th>状态</th>
+                <th style={{ width: 100 }}>状态</th>
               </tr>
             </thead>
             <tbody>
@@ -67,15 +72,18 @@ export default function Dashboard() {
 
       <section className="ry-section">
         <h2 className="ry-section__title">欢迎使用</h2>
-        <div className="ry-card">
-          <p style={{ margin: 0, lineHeight: 1.8, color: 'var(--ry-text-secondary)' }}>
-            这是「<strong style={{ color: 'var(--ry-primary)' }}>如意国风科技蓝</strong>」主题的后台管理系统首页。
-            <br />
-            - 顶部固定高 64px；- 左侧固定宽 240px；- 内容区自适应，超出可滚动；- 整体 100vw × 100vh。
-            <br />
-            接口使用本地 mock（<code style={{ background: 'var(--ry-primary-soft)', padding: '2px 6px', borderRadius: 4 }}>src/mock/</code>），
-            后续接 backend/ 时在 <code style={{ background: 'var(--ry-primary-soft)', padding: '2px 6px', borderRadius: 4 }}>src/api/</code> 切换请求即可。
-          </p>
+        <div className="ry-hero">
+          <div className="ry-hero__seal">如</div>
+          <div>
+            <h3>如意国风 · 科技蓝 v2</h3>
+            <p>
+              本次升级加入了极光渐变背景、玻璃拟态、3D 微交互、霓虹辉光与错峰入场动画。
+              <br />
+              布局保持你之前定的偏好：- 顶部固定 64px；- 左侧固定 240px；- 内容区自适应滚动；- 整体 100vw × 100vh。
+              <br />
+              接口依然是 <code>src/mock/</code>，后端就绪后切换 <code>src/api/</code> baseURL 即可。
+            </p>
+          </div>
         </div>
       </section>
     </div>
